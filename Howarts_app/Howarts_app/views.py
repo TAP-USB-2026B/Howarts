@@ -14,6 +14,13 @@ ROLE_DATA = {
     'estudiante': {'label': 'Estudiante', 'description': 'Portal académico y vida escolar', 'modules': ['Mis materias', 'Mi horario', 'Calificaciones', 'Biblioteca', 'Eventos', 'Quidditch', 'Copa de las Casas']},
 }
 
+HOUSE_DATA = {
+    'gryffindor': {'name': 'Gryffindor', 'values': 'Valentía · Audacia · Determinación', 'why': 'Para quienes actúan con el corazón, enfrentan lo difícil y convierten cada desafío en una oportunidad para crecer.', 'representatives': 'Líderes, exploradores y defensores de su comunidad.', 'accent': '#8b2f2f'},
+    'hufflepuff': {'name': 'Hufflepuff', 'values': 'Lealtad · Paciencia · Justicia', 'why': 'Para quienes creen que el esfuerzo constante, la empatía y la amistad son formas extraordinarias de magia.', 'representatives': 'Mentores, constructores de comunidad y aliados incansables.', 'accent': '#b18a28'},
+    'ravenclaw': {'name': 'Ravenclaw', 'values': 'Ingenio · Curiosidad · Creatividad', 'why': 'Para mentes inquietas que encuentran belleza en las preguntas y disfrutan transformar ideas en descubrimientos.', 'representatives': 'Inventores, investigadores y pensadores originales.', 'accent': '#285a77'},
+    'slytherin': {'name': 'Slytherin', 'values': 'Ambición · Astucia · Liderazgo', 'why': 'Para quienes tienen una visión clara, saben planear su camino y no temen aspirar a grandes logros.', 'representatives': 'Estrategas, líderes y personas de propósito firme.', 'accent': '#2d6b50'},
+}
+
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip().lower()
@@ -32,10 +39,19 @@ def dashboard(request):
     student_house = None
     if role == 'estudiante' and hasattr(request.user, 'student_profile'):
         profile = request.user.student_profile
-        student_house = {'key': profile.house, 'label': profile.get_house_display()}
+        student_house = {'key': profile.house, 'label': profile.get_house_display(), 'image': f'images/{profile.house}.png'}
     standings = sorted([('Gryffindor', 482), ('Ravenclaw', 455), ('Hufflepuff', 421), ('Slytherin', 398)], key=lambda item: item[1], reverse=True)
     return render(request, 'dashboard.html', {'user_name': request.user.get_full_name() or request.user.username, 'role': context, 'standings': standings, 'student_house': student_house})
 
 def logout_view(request):
     logout(request)
     return redirect('landing')
+
+def house_detail(request, house):
+    data = HOUSE_DATA.get(house)
+    if data is None:
+        return redirect('landing')
+    return render(request, 'house_detail.html', {'house': data | {'key': house}})
+
+def houses_index(request):
+    return redirect('/#casas')

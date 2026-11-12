@@ -19,7 +19,7 @@
     </div>
   </nav>
   <aside class="app-sidebar sidebar-dark-primary shadow" data-bs-theme="dark">
-    <div class="sidebar-brand"><a href="{% url 'dashboard' %}" class="brand-link"><span class="brand-symbol">✦</span><span class="brand-text fw-light">HOGWARTS</span></a></div>
+<div class="sidebar-brand"><a href="{% url 'dashboard' %}" class="brand-link">{% if student_house %}<img class="sidebar-house-shield" src="{% static student_house.image %}" alt="Escudo de {{ student_house.label }}">{% else %}<span class="brand-symbol">✦</span>{% endif %}<span class="brand-text fw-light">HOGWARTS</span></a></div>
     <div class="sidebar-wrapper"><nav class="mt-2"><ul class="nav sidebar-menu flex-column">
       <li class="nav-header">MENÚ PRINCIPAL</li>
       <li class="nav-item"><a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><i class="nav-icon bi bi-grid-1x2"></i><p>Resumen</p></a></li>
