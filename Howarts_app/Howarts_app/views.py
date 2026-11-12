@@ -55,3 +55,9 @@ def house_detail(request, house):
 
 def houses_index(request):
     return redirect('/#casas')
+from pathlib import Path
+from django.conf import settings
+from django.http import FileResponse
+
+def favicon(request):
+    return FileResponse(open(Path(settings.BASE_DIR) / 'static' / 'favicon.ico', 'rb'), content_type='image/png')

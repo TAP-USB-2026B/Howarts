@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
-from .views import dashboard, house_detail, houses_index, login_view, logout_view
+from .views import dashboard, favicon, house_detail, houses_index, login_view, logout_view
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='landing.html'), name='landing'),
@@ -26,5 +26,6 @@ urlpatterns = [
     path('logout/', logout_view, name='logout'),
     path('casas/<slug:house>/', house_detail, name='house_detail'),
     path('casas/', houses_index, name='houses_index'),
+    path('favicon.ico', favicon, name='favicon'),
     path('admin/', admin.site.urls),
 ]
