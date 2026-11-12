@@ -1,5 +1,6 @@
 from django.contrib.auth.models import Group, User
 from django.core.management.base import BaseCommand
+from Howarts_app.models import StudentProfile
 
 USERS = [
     ('director@howarts.edu.uk', 'Director', 'director'),
@@ -27,4 +28,6 @@ class Command(BaseCommand):
             user.save()
             group, _ = Group.objects.get_or_create(name=role)
             user.groups.set([group])
+            if role == 'estudiante':
+                StudentProfile.objects.get_or_create(user=user, defaults={'house': 'gryffindor'})
             self.stdout.write(self.style.SUCCESS(f'{email} → {role}'))

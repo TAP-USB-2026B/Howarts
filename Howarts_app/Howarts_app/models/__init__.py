@@ -5,3 +5,5 @@ Cada entidad puede vivir en su propio módulo, por ejemplo:
     from .house import House
 """
 
+from .student import StudentProfile
+

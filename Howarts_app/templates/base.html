@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=3">
   {% block extra_css %}{% endblock %}
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary {% if student_house %}house-theme-{{ student_house.key }}{% endif %}">
 <div class="app-wrapper">
   <nav class="app-header navbar navbar-expand bg-body">
     <div class="container-fluid">
@@ -28,7 +28,7 @@
     </ul></nav></div>
   </aside>
   <main class="app-main"><div class="app-content-header"><div class="container-fluid"><div class="row"><div class="col-sm-6"><h3 class="mb-0">{% block heading %}Buenos días, {{ user_name }}{% endblock %}</h3><p class="text-secondary mb-0">{{ role.description }}</p></div><div class="col-sm-6"><ol class="breadcrumb float-sm-end"><li class="breadcrumb-item">Hogwarts</li><li class="breadcrumb-item active">{% block breadcrumb %}Resumen{% endblock %}</li></ol></div></div></div></div><div class="app-content"><div class="container-fluid">{% block content %}{% endblock %}</div></div></main>
-  <footer class="app-footer"><strong>Hogwarts Integrated Management System</strong><span>Proyecto académico · USB</span></footer>
+  <footer class="app-footer"><div class="academic-footer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/USB_Logo.svg/320px-USB_Logo.svg.png" alt="Logo Universidad de San Buenaventura"><div><strong>Hogwarts Integrated Management System</strong><small>Ejercicio académico desarrollado por estudiantes de la Universidad de San Buenaventura · USB</small></div></div><span>Proyecto académico · USB</span></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"></script><script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.0/dist/js/adminlte.min.js"></script>
 {% block extra_js %}{% endblock %}</body></html>

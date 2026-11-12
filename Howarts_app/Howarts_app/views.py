@@ -29,8 +29,12 @@ def dashboard(request):
         return redirect('login')
     role = next((group.name for group in request.user.groups.all() if group.name in ROLE_DATA), 'estudiante')
     context = ROLE_DATA[role] | {'key': role}
+    student_house = None
+    if role == 'estudiante' and hasattr(request.user, 'student_profile'):
+        profile = request.user.student_profile
+        student_house = {'key': profile.house, 'label': profile.get_house_display()}
     standings = sorted([('Gryffindor', 482), ('Ravenclaw', 455), ('Hufflepuff', 421), ('Slytherin', 398)], key=lambda item: item[1], reverse=True)
-    return render(request, 'dashboard.html', {'user_name': request.user.get_full_name() or request.user.username, 'role': context, 'standings': standings})
+    return render(request, 'dashboard.html', {'user_name': request.user.get_full_name() or request.user.username, 'role': context, 'standings': standings, 'student_house': student_house})
 
 def logout_view(request):
     logout(request)
