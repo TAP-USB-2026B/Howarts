@@ -1,0 +1,3 @@
+# Dependencias del Sistema Integral de Gestión de Hogwarts
+# Compatible con Python 3.12+
+Django==6.1.3
