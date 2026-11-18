@@ -149,7 +149,7 @@ Contrato mínimo que este módulo ofrece a los demás:
 - Enviar una lechuza desde otro módulo (RF-EVT-20).
 - Contar las lechuzas no leídas de un usuario.
 
-## 8. Preguntas abiertas para el líder (Orteqk)
+## 8. Preguntas abiertas
 
 1. **Lechuzas familiares**: las familias no tienen usuario en el sistema. ¿Se deja el tipo pero solo para mensajes del colegio *sobre* la familia, se simula un usuario "familia", o se deja fuera?
 2. ¿Los estudiantes pueden enviarse lechuzas entre sí, o solo a personal del colegio?
