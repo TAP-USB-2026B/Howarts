@@ -1,0 +1,31 @@
+schema: spec-driven
+
+# Contexto del proyecto (lo leen las herramientas de IA al crear artefactos).
+context: |
+  Proyecto: SIG-Hogwarts (Sistema Integral de Gestión de Hogwarts), proyecto
+  universitario de Técnicas Avanzadas de Programación (TAP-USB-2026B).
+  Stack: Django (monolito modular), SQLite en desarrollo / PostgreSQL en devops,
+  plantillas Django con AdminLTE 4, tema por casa del estudiante.
+  Autenticación y roles existentes: login de Django y grupos definidos en
+  ROLE_DATA (Howarts_app/Howarts_app/views.py): director, subdirector, profesor,
+  jefe_casa, prefecto, bibliotecario, conserje, enfermero, estudiante.
+  Perfil de estudiante: StudentProfile (usuario + casa).
+  Fuentes de verdad: Context/especificacion.md, Context/modulos.md y
+  Context/requerimientos/<modulo>.md (requerimientos, épicas e HU de cada módulo).
+  Flujo de ramas: feature/<modulo> se crea desde devops y vuelve por PR a devops.
+
+rules:
+  proposal:
+    - Redactar en español.
+    - Citar los IDs de requerimientos (RF-/RNF-) y épicas (EP-) que cubre el cambio.
+  specs:
+    - Redactar en español. Para cumplir RFC 2119 y el validador, cada requisito
+      usa la forma "DEBE (MUST)" o "NO DEBE (MUST NOT)".
+    - Organizar las capacidades como <modulo>/<capacidad> en kebab-case.
+    - Cada requisito indica entre paréntesis los RF/RNF e HU de origen.
+    - Los escenarios usan **WHEN** / **THEN** (y **AND** cuando haga falta).
+  design:
+    - Redactar en español y respetar las convenciones de Howarts_app/Howarts_app/models/README.md
+      y controllers/README.md.
+  tasks:
+    - Redactar en español; tareas pequeñas y verificables.
