@@ -35,12 +35,21 @@ El sistema DEBE (MUST) considerar vigente una incapacidad cuando la fecha actual
 - **AND** sigue en el historial del estudiante
 
 ### Requirement: Consulta sin diagnóstico por profesores y jefes de casa
-El sistema DEBE (MUST) mostrar a profesores y jefes de casa las incapacidades vigentes con estudiante, fechas y recomendaciones, y NO DEBE (MUST NOT) mostrarles diagnóstico, síntomas, tratamiento ni tipo de atención. El jefe de casa DEBE (MUST) ver solo estudiantes de su casa. (RF-ENF-15; HU-ENF-05.2)
+El sistema DEBE (MUST) mostrar a profesores y jefes de casa las incapacidades vigentes con estudiante, fechas y recomendaciones, y NO DEBE (MUST NOT) mostrarles diagnóstico, síntomas, tratamiento ni tipo de atención. (RF-ENF-15; HU-ENF-05.2)
 
 #### Scenario: Profesor justifica una ausencia
 - **WHEN** un profesor abre la lista de incapacidades vigentes
 - **THEN** ve estudiante, fecha de inicio, fecha de fin y recomendaciones
 - **AND** no ve ningún dato clínico de la atención relacionada
+
+### Requirement: Alcance de la consulta por profesor y jefe de casa
+El sistema DEBE (MUST) mostrar al profesor solo las incapacidades vigentes de sus estudiantes y al jefe de casa solo las de estudiantes de su casa; NO DEBE (MUST NOT) mostrarles incapacidades de otros estudiantes. (RF-ENF-15; HU-ENF-05.2; §3 de 1-requerimientos.md)
+> **Dependencia abierta — Estudiantes y permisos** (módulo 2, rama `feature/estudiantes-profesores`): se necesita la relación profesor–estudiante (estudiantes asignados a un profesor, DEP-ENF-02) y la casa asignada a cada jefe de casa (DEP-ENF-01). El requisito queda abierto hasta que ese módulo lo entregue.
+
+#### Scenario: Profesor ve solo a sus estudiantes
+- **WHEN** un profesor abre la lista de incapacidades vigentes
+- **THEN** solo ve incapacidades de los estudiantes que tiene asignados
+- **AND** no ve las de estudiantes que no son suyos
 
 #### Scenario: Jefe de casa ve solo su casa
 - **WHEN** el jefe de casa de Ravenclaw abre la lista de incapacidades vigentes

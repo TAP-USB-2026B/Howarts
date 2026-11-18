@@ -12,7 +12,7 @@ El sistema DEBE (MUST) exigir sesión iniciada en todas las páginas del módulo
 - **THEN** el sistema lo redirige a la página de login
 
 ### Requirement: Matriz de permisos por rol
-El sistema DEBE (MUST) aplicar los permisos de la sección 3 usando los grupos existentes, sin crear roles nuevos: `enfermero` gestiona todo el módulo; `director` consulta historias, atenciones y reportes sin editar registros clínicos; `subdirector` consulta solo reportes agregados; `jefe_casa` ve incapacidades vigentes y hospitalizaciones de su casa sin diagnóstico; `profesor` ve incapacidades vigentes sin diagnóstico; `estudiante` ve su historia, pide y cancela sus citas y ve sus incapacidades. Cualquier otro grupo (`prefecto`, `bibliotecario`, `conserje`) NO DEBE (MUST NOT) tener acceso a nada médico. (§3; RNF-ENF-01)
+El sistema DEBE (MUST) aplicar los permisos de la sección 3 usando los grupos existentes, sin crear roles nuevos: `enfermero` gestiona todo el módulo; `director` consulta historias, atenciones y reportes sin editar registros clínicos; `subdirector` consulta solo reportes agregados; `jefe_casa` ve incapacidades vigentes y hospitalizaciones de su casa sin diagnóstico; `profesor` ve incapacidades vigentes de sus estudiantes sin diagnóstico; `estudiante` ve su historia, pide y cancela sus citas y ve sus incapacidades. Cualquier otro grupo (`prefecto`, `bibliotecario`, `conserje`) NO DEBE (MUST NOT) tener acceso a nada médico. El alcance "de su casa" y "de sus estudiantes" se especifica en `enfermeria/incapacidades` y `enfermeria/atencion-hospitalizacion`, donde queda abierto por dependencia del módulo 2. (§3; RNF-ENF-01)
 
 #### Scenario: Rol sin acceso
 - **WHEN** un usuario del grupo `prefecto`, `bibliotecario` o `conserje` abre una página de la enfermería

@@ -70,6 +70,7 @@ El sistema DEBE (MUST) mostrar al Enfermero la lista de estudiantes hospitalizad
 
 ### Requirement: Hospitalización visible para el jefe de casa sin motivo
 El sistema DEBE (MUST) permitir al jefe de casa ver qué estudiantes de su casa están hospitalizados y desde cuándo, y NO DEBE (MUST NOT) mostrarle el motivo, el tipo de atención ni el diagnóstico. (RF-ENF-10; HU-ENF-03.4)
+> **Dependencia abierta — Estudiantes y permisos** (módulo 2, rama `feature/estudiantes-profesores`): se necesita la casa asignada a cada usuario del grupo `jefe_casa` (DEP-ENF-01). El requisito queda abierto hasta que ese módulo lo entregue.
 
 #### Scenario: Jefe de casa consulta su casa
 - **WHEN** el jefe de casa de Gryffindor abre la lista de hospitalizados

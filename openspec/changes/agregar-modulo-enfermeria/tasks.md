@@ -41,7 +41,7 @@
 - [ ] 6.1 Registro de atención desde cita y como urgencia
 - [ ] 6.2 Anotaciones de corrección; sin borrado en vistas ni en el admin
 - [ ] 6.3 Ingreso y alta de hospitalización (alta con fecha y nota obligatorias)
-- [ ] 6.4 Lista de hospitalizados actuales para el Enfermero y vista por casa sin motivo para el jefe de casa
+- [ ] 6.4 Lista de hospitalizados actuales para el Enfermero (la vista del jefe de casa está en 13.2)
 
 ## 7. Medicamentos
 
@@ -53,7 +53,7 @@
 ## 8. Incapacidades
 
 - [ ] 8.1 Emisión de incapacidades por el Enfermero con validación de fechas
-- [ ] 8.2 Lista de incapacidades vigentes sin diagnóstico para profesor (todas) y jefe de casa (su casa)
+- [ ] 8.2 Proyección de incapacidades vigentes sin diagnóstico (estudiante, fechas, recomendaciones), reutilizable por profesor y jefe de casa (sus listas filtradas están en 13.3 y 13.4)
 - [ ] 8.3 Vista "Mis incapacidades" del estudiante
 
 ## 9. Reportes, dashboard y auditoría
@@ -71,7 +71,7 @@
 
 ## 11. Pruebas
 
-- [ ] 11.1 Pruebas de permisos: cada rol de la §3 accede solo a lo suyo y el resto recibe 403
+- [ ] 11.1 Pruebas de permisos: cada rol de la §3 accede solo a lo suyo y el resto recibe 403 (el alcance por casa y por estudiantes asignados se prueba en 13.5)
 - [ ] 11.2 Pruebas de privacidad: el diagnóstico no aparece en el HTML de profesor, jefe de casa ni subdirector
 - [ ] 11.3 Pruebas de citas: fechas pasadas, transiciones válidas e inválidas, cancelación por el estudiante
 - [ ] 11.4 Pruebas de stock: entrega mayor al stock rechazada, stock nunca negativo, alerta de stock bajo
@@ -83,3 +83,15 @@
 - [ ] 12.1 Comando `seed_enfermeria` con datos ficticios (historias, citas, atenciones, medicamentos)
 - [ ] 12.2 README del módulo con rutas, roles y el hook de notificaciones
 - [ ] 12.3 Ejecutar `openspec validate agregar-modulo-enfermeria --strict` y abrir el PR a `devops`
+
+## 13. Abiertas — dependen de Estudiantes y permisos (módulo 2)
+
+> Se cierran cuando el módulo 2 (`feature/estudiantes-profesores`) esté integrado en `devops` con el contrato indicado en `design.md` → Dependencias abiertas.
+
+- [ ] 13.1 [DEP-ENF-01] Implementar `casa_de_jefe(usuario)` en `services/permisos.py` con el contrato del módulo 2 (casa asignada al jefe de casa)
+- [ ] 13.2 [DEP-ENF-01] Vista de hospitalizados de su casa para el jefe de casa, sin motivo, tipo ni diagnóstico
+- [ ] 13.3 [DEP-ENF-01] Lista de incapacidades vigentes de su casa para el jefe de casa, con la proyección de 8.2
+- [ ] 13.4 [DEP-ENF-02] Implementar `estudiantes_de_profesor(usuario)` en `services/permisos.py` y la lista de incapacidades vigentes de sus estudiantes para el profesor
+- [ ] 13.5 [DEP-ENF-01, DEP-ENF-02] Pruebas de alcance: el jefe de casa solo ve su casa y el profesor solo a sus estudiantes
+- [ ] 13.6 [DEP-ENF-01, DEP-ENF-02] Ampliar `seed_enfermeria` con un jefe de casa y un profesor que tengan asignaciones del módulo 2
+- [ ] 13.7 [DEP-ENF-01, DEP-ENF-02] Quitar la marca "Dependencia abierta" de los requisitos cerrados y marcar la dependencia como "Cerrada" en `design.md`

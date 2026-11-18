@@ -11,7 +11,7 @@ context: |
   jefe_casa, prefecto, bibliotecario, conserje, enfermero, estudiante.
   Perfil de estudiante: StudentProfile (usuario + casa).
   Fuentes de verdad: Context/especificacion.md, Context/modulos.md y
-  Context/requerimientos/<modulo>.md (requerimientos, épicas e HU de cada módulo).
+  Context/modulos/<modulo>/ (1-requerimientos.md y 2-epicas-historias-usuario.md).
   Flujo de ramas: feature/<modulo> se crea desde devops y vuelve por PR a devops.
 
 rules:

@@ -1,12 +1,12 @@
 ## Context
 
-Ver `proposal.md` (Why) y `Context/requerimientos/enfermeria.md` para el análisis completo. Estado actual del código relevante para este diseño:
+Ver `proposal.md` (Why), `Context/modulos/enfermeria/1-requerimientos.md` (requerimientos) y `Context/modulos/enfermeria/2-epicas-historias-usuario.md` (épicas e HU) para el análisis completo. Estado actual del código relevante para este diseño:
 
 - Hay una sola app Django, `Howarts_app`, con `models/` (un modelo por archivo, hoy solo `StudentProfile`: usuario + casa) y `controllers/` (solo un placeholder). Las vistas reales están en `views.py`.
 - Los roles son grupos de Django; `ROLE_DATA` en `views.py` define el menú de cada grupo. El grupo `enfermero` ya existe y su menú ya lista "Enfermería", "Estudiantes", "Citas médicas" y "Reportes" sin páginas detrás.
 - `settings.py`: SQLite en desarrollo, `USE_TZ = True`, `TIME_ZONE = 'UTC'`. PostgreSQL llega desde la rama `devops`.
 - Plantillas con `base.html` (AdminLTE 4) y tema por casa del estudiante.
-- No existe todavía la relación profesor–estudiante (depende del módulo 2).
+- No existen todavía la casa asignada al jefe de casa ni la relación profesor–estudiante. Las entrega el módulo 2 (*Estudiantes y permisos*); ver **Dependencias abiertas**.
 
 ## Goals / Non-Goals
 
@@ -65,15 +65,29 @@ Reportes con agregaciones del ORM (`annotate`/`Count`/`Sum`, `TruncMonth`) filtr
 ### D10. Datos de ejemplo e integración con lechuzas
 Datos de ejemplo con un comando `seed_enfermeria` (al estilo de `seed_users`), nunca en migraciones de esquema (RNF-ENF-05). Para el módulo 10 se define un hook `services/notificaciones.py::notificar(evento, estudiante, datos)` que hoy no hace nada y, cuando exista la función de envío de lechuzas, la invocará al confirmar una cita o emitir una incapacidad, sin incluir diagnósticos.
 
-### Supuestos adoptados (preguntas abiertas de la §9)
-- **Supuesto — validar con Orteqk**: el jefe de casa ve que un estudiante de su casa está hospitalizado y su fecha de ingreso, sin motivo, tipo ni diagnóstico.
-- **Supuesto — validar con Orteqk**: el profesor ve las incapacidades vigentes de todos los estudiantes hasta que el módulo 2 tenga la relación profesor–estudiante; entonces `filtrar_incapacidades_visibles` se restringe a sus estudiantes sin cambiar las vistas.
-- **Supuesto — validar con Orteqk**: no se crea el rol "Sanador asistente"; basta con `enfermero`.
+### D11. Visibilidad para jefe de casa y profesor
+- El jefe de casa ve qué estudiantes de su casa están hospitalizados y desde cuándo, sin motivo, tipo ni diagnóstico (HU-ENF-03.4), y el profesor y el jefe de casa ven incapacidades vigentes sin diagnóstico (RF-ENF-15). Ambos reciben solo las proyecciones de D3.
+- No se crea un rol "Sanador asistente": toda la gestión clínica queda en el grupo `enfermero` (§3 de `1-requerimientos.md`).
+
+### D12. Contrato con el módulo 2 aislado en un punto
+Lo que el módulo necesita de *Estudiantes y permisos* (ver **Dependencias abiertas**) se consume solo desde `services/permisos.py`, mediante dos funciones: `casa_de_jefe(usuario)` y `estudiantes_de_profesor(usuario)`. Mientras el módulo 2 no las respalde, las vistas que dependen de ellas no se publican y sus tareas quedan abiertas. No hay comportamiento provisional: no se muestran "todas las incapacidades" ni se adivina la casa del jefe.
+- *Alternativa*: crear aquí campos propios (casa en el perfil del jefe, tabla profesor–estudiante). Se descarta porque duplicaría datos que son responsabilidad del módulo 2 y generaría conflictos de migraciones al integrar.
+
+## Dependencias abiertas
+
+Dependencias del módulo **Estudiantes y permisos** (módulo 2 *Estudiantes y profesores*, rama `feature/estudiantes-profesores`). Hoy el código base solo tiene `StudentProfile` (usuario + casa) y los grupos de `ROLE_DATA`. Todo lo que funciona con eso no está en esta tabla.
+
+| ID | Qué se necesita del módulo 2 (contrato) | Requisitos afectados | Tareas afectadas | Estado |
+|---|---|---|---|---|
+| DEP-ENF-01 | Casa asignada a cada jefe de casa: dado un usuario del grupo `jefe_casa`, obtener la casa que dirige. | `enfermeria/atencion-hospitalizacion` → "Hospitalización visible para el jefe de casa sin motivo"; `enfermeria/incapacidades` → "Alcance de la consulta por profesor y jefe de casa" (parte del jefe de casa) | 13.1, 13.2, 13.3, 13.5, 13.6, 13.7 | Abierta |
+| DEP-ENF-02 | Relación profesor–estudiante: dado un usuario del grupo `profesor`, obtener los estudiantes que tiene asignados. | `enfermeria/incapacidades` → "Alcance de la consulta por profesor y jefe de casa" (parte del profesor) | 13.4, 13.5, 13.6, 13.7 | Abierta |
+
+Una dependencia se cierra cuando el módulo 2 está integrado en `devops` con ese contrato. Entonces se completan sus tareas del grupo 13 de `tasks.md` y se quita la marca "Dependencia abierta" del requisito.
 
 ## Risks / Trade-offs
 
 - [Dato clínico filtrado por una plantilla nueva que use el queryset completo] → Toda vista para roles no clínicos usa las funciones de proyección de D3 y hay pruebas que buscan el texto del diagnóstico en el HTML de cada rol.
-- [La relación profesor–estudiante no existe aún] → El profesor ve todas las incapacidades (solo fechas y recomendaciones); el filtro está aislado en un punto para ajustarlo luego.
+- [El módulo 2 no entrega a tiempo la casa del jefe o la relación profesor–estudiante] → Los requisitos afectados quedan abiertos y fuera del primer PR. El resto del módulo funciona solo y el contrato está aislado en `services/permisos.py` (D12).
 - [Conflictos al integrar con otras ramas por cambios en `settings.py`, `urls.py` y `views.py`] → Cambios mínimos y de una línea (registrar app, `include`, enlaces del menú); rebase con `devops` antes del PR.
 - [SQLite no bloquea por fila] → Aceptable en desarrollo; las pruebas de concurrencia se documentan para correr también en PostgreSQL de `devops`.
 - [`TIME_ZONE = 'UTC'` muestra horas de citas desfasadas] → Se usa `timezone.localdate()` / `localtime()`; el ajuste de zona del colegio queda para `devops`.
@@ -91,4 +105,3 @@ Datos de ejemplo con un comando `seed_enfermeria` (al estilo de `seed_users`), n
 ## Open Questions
 
 - Falta el usuario de GitHub de Santiago Cardona (aparece como "amigo jose" en la hoja de asignación) para asignarle los PR y revisiones.
-- `Context/modulos.md` sigue mostrando a otros responsables sugeridos para Enfermería; conviene que Orteqk lo actualice según la hoja "Asignación".
