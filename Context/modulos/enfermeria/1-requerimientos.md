@@ -110,12 +110,12 @@ Todas las entidades clínicas llevan `creado_por`, `creado_en` y `actualizado_en
 
 | Módulo | Relación |
 |---|---|
-| 2. Estudiantes y profesores | Usa `StudentProfile` (casa del estudiante) y, cuando exista, la relación profesor–estudiante para RF-ENF-15. Mientras tanto, el profesor ve las incapacidades de todos los estudiantes. |
+| 2. Estudiantes y profesores | Usa `StudentProfile` (casa del estudiante) y, cuando exista, la relación profesor–estudiante para RF-ENF-15. Queda abierto hasta que el módulo 2 entregue la relación profesor–estudiante (ver DEP-ENF-02 en `design.md`). |
 | 7. Quidditch | Las lesiones en partidos se registran con el tipo "accidente de Quidditch". Quidditch puede consultar si un jugador tiene incapacidad vigente. |
 | 10. Eventos y comunicaciones | Punto de integración futuro: enviar una lechuza al estudiante cuando se confirma su cita o se emite una incapacidad. |
 | 12. Dashboard y reportes | Consume los totales de RF-ENF-16, nunca datos clínicos individuales. |
 
-## 8. Preguntas abiertas para el líder (Orteqk)
+## 8. Preguntas abiertas
 
 1. ¿Los jefes de casa deben ver el motivo general de una hospitalización (por ejemplo "lesión") o nada?
 2. ¿El profesor ve las incapacidades de todos los estudiantes o solo de los suyos? Depende de que el módulo 2 tenga la relación profesor–estudiante.
