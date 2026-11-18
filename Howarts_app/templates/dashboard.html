@@ -8,7 +8,7 @@
   <div class="col-lg-3 col-6"><div class="small-box stat-red"><div class="inner"><h3>24</h3><p>Mensajes nuevos</p></div><i class="bi bi-envelope small-box-icon"></i></div></div>
 </div>
 <div class="row g-3">
-  <div class="col-lg-8"><div class="card"><div class="card-header"><h3 class="card-title"><i class="bi bi-stars me-2"></i>Módulos disponibles para {{ role.label }}</h3></div><div class="card-body"><div class="row g-3">{% for module in role.modules %}<div class="col-md-4"><a href="#" class="module-card"><i class="bi bi-magic"></i><span>{{ module }}</span><i class="bi bi-arrow-up-right ms-auto"></i></a></div>{% endfor %}</div></div></div></div>
+  <div class="col-lg-8"><div class="card"><div class="card-header"><h3 class="card-title"><i class="bi bi-stars me-2"></i>Módulos disponibles para {{ role.label }}</h3></div><div class="card-body"><div class="row g-3">{% for module in role.modules %}<div class="col-md-4">{% if module == 'TIMO y ÉXTASIS' %}<a href="{% url 'exam_index' %}" class="module-card">{% elif module == 'Calificaciones' %}<a href="{% url 'exam_results' %}" class="module-card">{% else %}<a href="#" class="module-card">{% endif %}<i class="bi bi-magic"></i><span>{{ module }}</span><i class="bi bi-arrow-up-right ms-auto"></i></a></div>{% endfor %}</div></div></div></div>
   <div class="col-lg-4"><div class="card house-card"><div class="card-header"><h3 class="card-title">Copa de las Casas</h3><small class="text-warning">Posiciones actuales</small></div><div class="card-body">{% for house, points in standings %}<div class="cup-row"><span><b class="me-2">{{ forloop.counter }}</b>{{ house }}</span><strong>{{ points }} pts</strong></div>{% endfor %}</div></div></div>
 </div>
 {% endblock %}

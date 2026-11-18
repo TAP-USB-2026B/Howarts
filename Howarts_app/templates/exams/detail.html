@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ session.exam_type.code }} · Hogwarts{% endblock %}
+{% block page_label %}{{ session.exam_type.name }}{% endblock %}
+{% block heading %}Materias disponibles{% endblock %}
+{% block breadcrumb %}TIMO y ÉXTASIS / {{ session.exam_type.code }}{% endblock %}
+{% block content %}
+{% if messages %}{% for message in messages %}<div class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success' %}alert-success{% else %}alert-secondary{% endif %} py-2">{{ message }}</div>{% endfor %}{% endif %}
+<div class="card mb-3"><div class="card-body d-flex flex-wrap justify-content-between gap-2"><div><span class="text-secondary">Convocatoria</span><h3 class="card-title mb-0">{{ session.academic_year }} · {{ session.get_state_display }}</h3></div><div><span class="text-secondary">Fecha de examen</span><p class="mb-0 fw-semibold">{{ session.exam_date }}</p></div></div></div>
+<div class="row g-3">
+{% for subject in subjects %}
+<div class="col-lg-6"><div class="card h-100"><div class="card-header"><h3 class="card-title mb-0"><i class="bi bi-book me-2"></i>{{ subject.name }}</h3></div><div class="card-body"><div class="d-flex justify-content-between"><span>Teoría {{ subject.theory_weight }}%</span><span>Práctica {{ subject.practical_weight }}%</span></div><div class="progress mt-2" style="height:6px"><div class="progress-bar bg-warning" style="width:{{ subject.theory_weight }}%"></div></div><p class="mt-3 mb-0 text-secondary">Nota mínima: <strong>{{ subject.minimum_grade }}</strong></p></div><div class="card-footer">{% if role.key == 'estudiante' %}<form method="post" action="{% url 'exam_register' subject.id %}">{% csrf_token %}<button class="btn btn-dark" type="submit">Inscribirme</button></form>{% else %}<span class="text-secondary">Materia habilitada para evaluación</span>{% endif %}</div></div></div>
+{% empty %}<div class="col-12"><div class="card"><div class="card-body text-center text-secondary py-5">Esta convocatoria todavía no tiene materias.</div></div></div>{% endfor %}
+</div>
+{% endblock %}

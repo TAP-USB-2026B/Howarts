@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
-from .views import dashboard, favicon, house_detail, houses_index, login_view, logout_view
+from .views import (
+    dashboard, exam_detail, exam_evaluate, exams_index, exam_manage, exam_publish,
+    exam_register, exam_results, favicon, house_detail, houses_index, login_view, logout_view,
+)
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='landing.html'), name='landing'),
@@ -28,4 +31,11 @@ urlpatterns = [
     path('casas/', houses_index, name='houses_index'),
     path('favicon.ico', favicon, name='favicon'),
     path('admin/', admin.site.urls),
+    path('evaluacion/', exams_index, name='exam_index'),
+    path('evaluacion/<int:session_id>/', exam_detail, name='exam_detail'),
+    path('evaluacion/materia/<int:subject_id>/registrar/', exam_register, name='exam_register'),
+    path('evaluacion/resultados/', exam_results, name='exam_results'),
+    path('evaluacion/gestionar/', exam_manage, name='exam_manage'),
+    path('evaluacion/resultado/<int:result_id>/publicar/', exam_publish, name='exam_publish'),
+    path('evaluacion/inscripcion/<int:registration_id>/evaluar/', exam_evaluate, name='exam_evaluate'),
 ]
