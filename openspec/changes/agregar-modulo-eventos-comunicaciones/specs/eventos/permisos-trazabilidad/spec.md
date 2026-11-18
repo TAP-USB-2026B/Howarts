@@ -7,10 +7,11 @@ Garantiza que cada rol haga solo lo que le corresponde en eventos, anuncios y le
 ### Requirement: Matriz de permisos por rol
 El sistema DEBE (MUST) aplicar la siguiente matriz usando los grupos existentes de `ROLE_DATA`, sin crear un sistema de roles nuevo: `director` y `subdirector` gestionan cualquier evento, publican a todo el colegio y envían lechuzas a personas, roles, casas y todo el colegio; `profesor` crea eventos académicos, publica y envía a sus estudiantes y a personas; `jefe_casa` crea eventos, publica y envía a su casa y a personas; `prefecto`, `bibliotecario`, `conserje`, `enfermero` y `estudiante` consultan eventos y anuncios de su público y envían lechuzas solo a personas. La matriz DEBE (MUST) estar definida en un único lugar del módulo. (§3, HU-EVT-06.2, criterio de aceptación de EP-EVT-06)
 
+> **Dependencia abierta — Perfiles y permisos** (módulo 2, rama `feature/estudiantes-profesores`): las reglas "su casa" del jefe de casa y "sus estudiantes" del profesor necesitan la casa asignada a cada jefe de casa (DEP-EVT-01) y la relación profesor–estudiante (DEP-EVT-03). El requisito queda abierto hasta que ese módulo lo entregue.
+
 #### Scenario: Acción no permitida
 - **WHEN** un usuario intenta una acción que la matriz no concede a su rol
 - **THEN** el sistema responde 403 y no modifica ningún dato
-
 
 #### Scenario: Cambio de la matriz
 - **WHEN** el líder del proyecto cambia un permiso

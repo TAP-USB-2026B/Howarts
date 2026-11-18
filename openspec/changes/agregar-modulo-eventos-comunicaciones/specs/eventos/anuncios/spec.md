@@ -22,10 +22,20 @@ El sistema DEBE (MUST) permitir a los roles autorizados publicar un anuncio con 
 ### Requirement: Público del anuncio según el rol
 El sistema DEBE (MUST) aplicar a los anuncios la misma regla de público que a los eventos, y limitar el público por rol: `director` y `subdirector` a todo el colegio o cualquier público; `profesor` a sus estudiantes; `jefe_casa` a su casa; los demás roles solo consultan. (RF-EVT-09, §3, HU-EVT-03.2)
 
+> **Dependencia abierta — Perfiles y permisos** (módulo 2, rama `feature/estudiantes-profesores`): "su casa" necesita la casa asignada a cada jefe de casa (DEP-EVT-01) y "sus estudiantes" necesita la relación profesor–estudiante (DEP-EVT-03). El requisito queda abierto hasta que ese módulo lo entregue.
+
 #### Scenario: Jefe de casa publica para su casa
 - **WHEN** el jefe de casa de Ravenclaw publica un anuncio para Ravenclaw
 - **THEN** los estudiantes de Ravenclaw lo ven
 - **AND** los estudiantes de otras casas no lo ven
+
+#### Scenario: Profesor publica para sus estudiantes
+- **WHEN** un profesor publica un anuncio para sus estudiantes
+- **THEN** solo los estudiantes relacionados con ese profesor lo ven
+
+#### Scenario: Jefe de casa intenta publicar para otra casa
+- **WHEN** el jefe de casa de Ravenclaw publica un anuncio dirigido a Slytherin
+- **THEN** el sistema responde 403 y el anuncio no se guarda
 
 #### Scenario: Prefecto intenta publicar
 - **WHEN** un usuario del grupo `prefecto` o `estudiante` intenta publicar un anuncio

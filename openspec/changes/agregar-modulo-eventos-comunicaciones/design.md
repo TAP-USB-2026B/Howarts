@@ -1,13 +1,13 @@
 ## Context
 
-Ver `proposal.md` (Why) y las specs en `specs/eventos/*` para el comportamiento. Estado actual del código relevante:
+Ver `proposal.md` (Why) y las specs en `specs/eventos/*` para el comportamiento. Los requerimientos y las épicas de origen están en `Context/modulos/eventos-comunicaciones/1-requerimientos.md` y `Context/modulos/eventos-comunicaciones/2-epicas-historias-usuario.md`. Estado actual del código relevante:
 
 - Hay una sola app Django, `Howarts_app`, con `models/` (un modelo por archivo, hoy solo `StudentProfile` con `user` y `house`), `controllers/` y `management/commands/seed_users.py`.
 - Los roles son grupos de Django listados en `ROLE_DATA` (`Howarts_app/Howarts_app/views.py`); el dashboard toma el primer grupo del usuario que esté en `ROLE_DATA`.
 - `templates/base.html` (AdminLTE 4) es el layout privado; `dashboard.html` recibe el contexto del rol.
 - `settings.py`: `USE_TZ = True`, `TIME_ZONE = 'UTC'`, `LANGUAGE_CODE = 'en-us'`, SQLite en desarrollo (PostgreSQL llega desde `devops`).
 - `Context/especificacion.md` §20 sugiere las apps `events`, `owl_post` y `notifications`.
-- El módulo 2 aún no publica año académico ni relación profesor–estudiante.
+- El módulo 2 (Estudiantes y profesores, que entrega "Perfiles y permisos") aún no publica la casa asignada al jefe de casa, el año académico ni la relación profesor–estudiante. Los requisitos que los necesitan quedan abiertos (ver "Dependencias abiertas").
 
 ## Goals / Non-Goals
 
@@ -32,9 +32,9 @@ Ver `proposal.md` (Why) y las specs en `specs/eventos/*` para el comportamiento.
 - Dentro de cada app se respeta la convención del proyecto: un modelo por archivo en `models/`, controladores en `controllers/`, lógica en `services/`.
 
 ### D2. Modelo `Publico` reutilizable
-- Entidad con `alcance` (`todo`, `rol`, `casa`, `anio`) y `valor` (nombre del grupo, clave de casa de `StudentProfile.HOUSES` o año). `Evento` y `Anuncio` tienen una relación N a N con `Publico`.
+- Entidad con `alcance` (`todo`, `rol`, `casa`, `anio`, `estudiantes_profesor`) y `valor` (nombre del grupo, clave de casa de `StudentProfile.HOUSES` o año). `Evento` y `Anuncio` tienen una relación N a N con `Publico`.
 - La visibilidad se resuelve con un único `Q` combinado: `alcance='todo'` OR (`alcance='rol'` AND `valor IN grupos del usuario`) OR (`alcance='casa'` AND `valor = casa del usuario`) OR (`alcance='anio'` AND `valor = año del usuario`), con `distinct()`.
-- "Los estudiantes de un profesor" se modela temporalmente como `alcance='rol', valor='estudiante'` restringido por el servicio de permisos; cuando el módulo 2 publique la relación profesor–estudiante se añade el alcance correspondiente sin cambiar las specs.
+- Los alcances `todo`, `rol` y `casa` funcionan con lo que ya existe (grupos de `ROLE_DATA` y `StudentProfile.house`). Los alcances `anio` (DEP-EVT-02) y `estudiantes_profesor` (DEP-EVT-03) se resuelven con el contrato del módulo 2 y quedan abiertos hasta que esté integrado en `devops`; no se implementa ningún comportamiento provisional para ellos.
 - **Alternativa**: campos booleanos/JSON en cada evento — duplica lógica entre eventos y anuncios y complica las consultas.
 
 ### D3. Ceremonia como extensión 1 a 1 de Evento
@@ -63,16 +63,28 @@ Ver `proposal.md` (Why) y las specs en `specs/eventos/*` para el comportamiento.
 ### D8. Fechas y zona horaria
 - Todos los `DateTimeField` se guardan con `USE_TZ = True` (ya activo). `settings.py` tiene `TIME_ZONE = 'UTC'`; mostrar la hora local del colegio exige cambiar esa configuración global, lo que se acuerda con `devops` y no se hace desde esta rama. Las plantillas usan los filtros de fecha de Django para que el cambio posterior no requiera tocar el módulo.
 
-### D9. Supuestos para las preguntas abiertas de §9
-- **Lechuzas familiares** — *Supuesto, validar con Orteqk*: se conserva el tipo "familiar" solo para mensajes del colegio dirigidos al estudiante sobre asuntos familiares; no se crean usuarios familia.
-- **Estudiantes entre sí** — *Supuesto, validar con Orteqk*: los estudiantes pueden enviar lechuzas a cualquier persona, como indica la tabla de §3.
-- **Moderación** — *Supuesto, validar con Orteqk*: no hay moderación, porque los estudiantes no publican anuncios.
+### D9. Alcance de las lechuzas y de los anuncios
+- **Lechuzas familiares**: se conserva el tipo "familiar" para mensajes del colegio dirigidos al estudiante sobre asuntos familiares; las familias no tienen usuario en el sistema y no se crean (`1-requerimientos.md` §2 "No incluye" y §8).
+- **Lechuzas entre personas**: todos los roles, incluidos los estudiantes, pueden enviar lechuzas a personas, como indica la tabla de roles (`1-requerimientos.md` §3).
+- **Sin moderación**: los estudiantes no publican anuncios (`1-requerimientos.md` §3), por lo que no se necesita un flujo de aprobación.
+
+## Dependencias abiertas
+
+El módulo depende de **Perfiles y permisos**, que entrega el módulo 2 *Estudiantes y profesores* (rama `feature/estudiantes-profesores`). Lo siguiente aún no existe en el código base y queda **abierto** en las specs (marcado con "Dependencia abierta") y en el grupo final de `tasks.md`. Cada dependencia se cierra cuando el módulo 2 se integre en `devops` con el contrato indicado.
+
+| ID | Qué necesitamos del módulo 2 (contrato) | Requisitos afectados | Tareas | Estado |
+|---|---|---|---|---|
+| DEP-EVT-01 | Casa asignada a cada usuario `jefe_casa`, consultable a partir del usuario (p. ej. `casa_de_jefe(usuario) → clave de casa`). | `eventos/calendario` › Alcance de creación según el rol · `eventos/anuncios` › Público del anuncio según el rol · `eventos/lechuzas` › Enviar lechuzas a grupos · `eventos/permisos-trazabilidad` › Matriz de permisos por rol | 9.1, 9.5, 9.6, 9.7 | Abierta |
+| DEP-EVT-02 | Año académico (1 a 7) en el perfil de cada estudiante, filtrable en consultas. | `eventos/calendario` › Público del evento (alcance "año académico") | 9.4, 9.6, 9.7 | Abierta |
+| DEP-EVT-03 | Relación profesor–estudiante: conjunto de estudiantes de un profesor, consultable en una sola consulta y desde el estudiante. | `eventos/calendario` › Alcance de creación según el rol · `eventos/anuncios` › Público del anuncio según el rol · `eventos/lechuzas` › Enviar lechuzas a grupos · `eventos/permisos-trazabilidad` › Matriz de permisos por rol | 9.2, 9.3, 9.5, 9.6, 9.7 | Abierta |
+
+Pendiente con `devops` (no depende del módulo 2): mostrar la hora local del colegio requiere cambiar `TIME_ZONE` (ver D8).
 
 ## Risks / Trade-offs
 
 - [Volumen de filas: ~1.300 copias por cada envío a todo el colegio] → índices en `EntregaLechuza`, `bulk_create` por lotes y paginación de bandejas.
 - [Contrato usado por varios módulos antes de estabilizarse] → acordarlo en el PR de `devops` antes de las migraciones y no cambiar firmas sin avisar.
-- [El módulo 2 aún no expone año académico ni relación profesor–estudiante] → el alcance `anio` existe pero no se ofrece en formularios hasta que haya datos; "sus estudiantes" se resuelve temporalmente como el rol `estudiante`.
+- [El módulo 2 aún no entrega la casa del jefe de casa, el año académico ni la relación profesor–estudiante] → los requisitos afectados quedan abiertos y sus tareas agrupadas al final de `tasks.md`; el resto del módulo se puede construir y probar sin ellos.
 - [Hora mostrada en UTC mientras `devops` no cambie `TIME_ZONE`] → documentarlo en el PR y usar filtros de fecha de Django.
 - [Usuarios con varios grupos] → `puede()` concede la acción si cualquiera de sus grupos la permite, en lugar de usar solo el primer grupo como hace hoy el dashboard.
 
@@ -86,6 +98,5 @@ Ver `proposal.md` (Why) y las specs en `specs/eventos/*` para el comportamiento.
 
 ## Open Questions
 
-- Usuarios de GitHub de Jose y de Santiago (figura como "amigo jose" en el Excel) para asignar los PR.
-- Actualizar `Context/modulos.md` con la asignación real del Excel (principal Jose, colaborador Santiago).
-- Fecha en que el módulo 2 publicará año académico y relación profesor–estudiante, para activar esos alcances.
+- Usuario de GitHub de Santiago Cardona (figura como "amigo jose" en el Excel) para asignarle los PR.
+- Fecha estimada de integración del módulo 2 en `devops`, para planificar el cierre de DEP-EVT-01 a DEP-EVT-03.

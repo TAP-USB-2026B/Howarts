@@ -42,8 +42,10 @@ El sistema DEBE (MUST) clasificar cada evento en uno de estos tipos: académico,
 ### Requirement: Público del evento
 El sistema DEBE (MUST) dirigir cada evento a un público formado por uno o varios de estos alcances: todo el colegio, uno o varios roles, una o varias casas, o un año académico; y un usuario DEBE (MUST) ver un evento solo si pertenece a alguno de sus alcances. (RF-EVT-02, HU-EVT-01.2, HU-EVT-01.3)
 
+> **Dependencia abierta — Perfiles y permisos** (módulo 2, rama `feature/estudiantes-profesores`): el alcance "año académico" necesita el año académico de cada estudiante en su perfil (DEP-EVT-02). El requisito queda abierto hasta que ese módulo lo entregue.
+
 #### Scenario: Evento solo para Gryffindor
-- **WHEN** un jefe de casa publica un evento dirigido solo a la casa Gryffindor
+- **WHEN** el Director publica un evento dirigido solo a la casa Gryffindor
 - **THEN** un estudiante de Gryffindor ve el evento en su calendario
 - **AND** un estudiante de Slytherin no ve el evento en su calendario ni puede abrir su detalle (recibe 404)
 
@@ -60,8 +62,14 @@ El sistema DEBE (MUST) dirigir cada evento a un público formado por uno o vario
 - **WHEN** un usuario autorizado intenta guardar un evento sin ningún alcance de público
 - **THEN** el sistema rechaza el formulario
 
+#### Scenario: Evento para un año académico
+- **WHEN** el Director publica un evento dirigido a los estudiantes de quinto año
+- **THEN** solo los estudiantes cuyo perfil indica quinto año ven el evento
+
 ### Requirement: Alcance de creación según el rol
 El sistema DEBE (MUST) limitar el público que cada rol puede elegir al crear un evento: `director` y `subdirector` cualquier público; `profesor` solo eventos académicos para sus estudiantes; `jefe_casa` solo eventos para su casa; los demás roles NO DEBEN (MUST NOT) crear eventos. (RF-EVT-01, RF-EVT-02, §3, HU-EVT-01.1, HU-EVT-01.2)
+
+> **Dependencia abierta — Perfiles y permisos** (módulo 2, rama `feature/estudiantes-profesores`): "su casa" necesita la casa asignada a cada jefe de casa (DEP-EVT-01) y "sus estudiantes" necesita la relación profesor–estudiante (DEP-EVT-03). El requisito queda abierto hasta que ese módulo lo entregue.
 
 #### Scenario: Profesor intenta crear un evento para todo el colegio
 - **WHEN** un usuario del grupo `profesor` envía un evento con público "todo el colegio"

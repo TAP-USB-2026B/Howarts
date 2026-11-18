@@ -29,15 +29,22 @@ El sistema DEBE (MUST) clasificar cada lechuza en uno de estos tipos: académica
 
 #### Scenario: Lechuza familiar
 - **WHEN** personal del colegio envía a un estudiante una lechuza de tipo "familiar"
-- **THEN** el sistema la entrega como cualquier otra lechuza (supuesto: las familias no tienen usuario; el tipo se usa para mensajes del colegio sobre asuntos familiares)
+- **THEN** el sistema la entrega como cualquier otra lechuza (las familias no tienen usuario en el sistema; el tipo se usa para mensajes del colegio al estudiante sobre asuntos familiares)
 
 ### Requirement: Enviar lechuzas a grupos
 El sistema DEBE (MUST) permitir a los roles autorizados enviar una lechuza a un grupo (rol, casa o todo el colegio), y cada miembro del grupo DEBE (MUST) recibir su propia copia con su propio estado; los grupos permitidos por rol son: `director` y `subdirector` roles, casas y todo el colegio; `profesor` sus estudiantes; `jefe_casa` su casa; los demás roles solo personas. (RF-EVT-14, §3, HU-EVT-04.2, criterio de aceptación de EP-EVT-04)
+
+> **Dependencia abierta — Perfiles y permisos** (módulo 2, rama `feature/estudiantes-profesores`): "su casa" necesita la casa asignada a cada jefe de casa (DEP-EVT-01) y "sus estudiantes" necesita la relación profesor–estudiante (DEP-EVT-03). El requisito queda abierto hasta que ese módulo lo entregue.
 
 #### Scenario: Jefe de casa escribe a su casa
 - **WHEN** el jefe de casa de Gryffindor envía una lechuza a la casa Gryffindor
 - **THEN** cada estudiante de Gryffindor recibe una copia no leída en su bandeja de entrada
 - **AND** ningún estudiante de otra casa la recibe
+
+#### Scenario: Profesor escribe a sus estudiantes
+- **WHEN** un profesor envía una lechuza a sus estudiantes
+- **THEN** cada estudiante relacionado con ese profesor recibe una copia no leída
+- **AND** ningún otro estudiante la recibe
 
 #### Scenario: Estudiante intenta escribir a una casa
 - **WHEN** un estudiante intenta enviar una lechuza a una casa o a todo el colegio
@@ -88,7 +95,6 @@ El sistema DEBE (MUST) permitir al destinatario responder una lechuza; la respue
 - **WHEN** un profesor responde una lechuza de un estudiante
 - **THEN** el estudiante recibe la respuesta en su bandeja de entrada
 - **AND** la respuesta muestra la lechuza a la que contesta
-
 
 ### Requirement: Lechuzas inmutables
 El sistema NO DEBE (MUST NOT) permitir editar ni borrar el asunto, el mensaje, el tipo o los destinatarios de una lechuza ya enviada. (RNF-EVT-01)
