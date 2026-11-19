@@ -1,0 +1,18 @@
+schema: spec-driven
+context: |
+  Proyecto: SIG-Hogwarts (Sistema Integral de Gestión de Hogwarts), proyecto
+  universitario de Técnicas Avanzadas de Programación (TAP-USB-2026B).
+  Stack: Django (monolito modular), SQLite en desarrollo / PostgreSQL en devops,
+  plantillas Django con AdminLTE 4, tema por casa del estudiante.
+  Autenticación y roles existentes: login de Django y grupos definidos en
+  ROLE_DATA (Howarts_app/Howarts_app/views.py): director, subdirector, profesor,
+  jefe_casa, prefecto, bibliotecario, conserje, enfermero, estudiante.
+  Perfil de estudiante: StudentProfile (usuario + casa).
+  Fuentes de verdad: Context/especificacion.md, Context/modulos.md y
+  Context/modulos/<modulo>/ (1-requerimientos.md y 2-epicas-historias-usuario.md).
+  Flujo de ramas: feature/<modulo> se crea desde devops y vuelve por PR a devops.
+rules:
+  proposal: [Redactar en español. Citar RF-/RNF- y EP-]
+  specs: [Redactar en español. DEBE (MUST) / NO DEBE (MUST NOT). kebab-case. WHEN/THEN]
+  design: [Redactar en español. Respetar convenciones de models/README.md y controllers/README.md]
+  tasks: [Redactar en español; tareas pequeñas y verificables]
