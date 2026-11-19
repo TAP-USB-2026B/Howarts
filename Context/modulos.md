@@ -176,6 +176,7 @@ Los módulos nuevos deben reutilizar esta base y declarar los permisos adicional
 - **Dependencia:** portal público y estudiantes.
 - **Incluye:** solicitudes de ingreso, datos del aspirante, documentación, revisión, aprobación, asignación de año y casa.
 - **Criterios de cierre:** flujo de solicitud a matrícula con estados, validaciones y acceso diferenciado para aspirante y personal administrativo.
+- **Documentación del módulo:** [`admisiones/README.md`](admisiones/README.md) — épicas, historias, especificación, issues y tablero.
 
 ### 12. Dashboard, reportes y analítica
 
