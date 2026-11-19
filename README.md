@@ -1,522 +1,108 @@
-# 🏰 Hogwarts Integrated Management System (HIMS)
+# Hogwarts Integrated Management System
 
-<div align="center">
+Sistema web académico para gestionar estudiantes, casas, profesores, materias, biblioteca, evaluaciones, Quidditch, eventos y la Copa de las Casas.
 
-![Hogwarts Banner](docs/images/hogwarts-banner.jpg)
+Proyecto desarrollado por estudiantes de Técnicas Avanzadas de Programación de la Universidad de San Buenaventura Cali.
 
-## Hogwarts School of Witchcraft and Wizardry
-### Integrated Management Platform
+## Tecnologías
 
-[![Python](https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python)](https://python.org)
-[![Django](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django)](https://djangoproject.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17+-336791?style=for-the-badge&logo=postgresql)](https://postgresql.org)
-[![License](https://img.shields.io/badge/License-Academic-blue?style=for-the-badge)](#license)
+- Python 3.12+
+- Django 6.1.3
+- SQLite para desarrollo académico
+- Bootstrap 5.3
+- AdminLTE 4
+- HTML, CSS y JavaScript
 
-</div>
-
----
-
-# 📖 Descripción
-
-**Hogwarts Integrated Management System (HIMS)** es una plataforma web desarrollada para modelar la operación completa del Colegio Hogwarts de Magia y Hechicería.
-
-El proyecto forma parte de la asignatura:
-
-## 🎓 Técnicas Avanzadas de Programación
-
-**Universidad de San Buenaventura (USB)**
-
-Su objetivo es servir como caso de estudio para la aplicación de conceptos modernos de ingeniería de software tales como:
-
-- Domain Driven Design (DDD)
-- Clean Architecture
-- Programación Orientada a Objetos
-- Patrones de Diseño
-- Desarrollo Web con Django
-- Arquitectura Modular
-- Gestión de Roles y Permisos
-- Experiencia de Usuario (UX)
-- Integración Continua
-- Desarrollo Guiado por Especificaciones
-
----
-
-# 🎯 Objetivos Académicos
-
-A través del desarrollo de este proyecto los estudiantes podrán practicar:
-
-✅ Análisis de Requerimientos
-
-✅ Diseño de Software
-
-✅ Arquitectura Empresarial
-
-✅ Programación Web Moderna
-
-✅ Desarrollo Backend con Django
-
-✅ Modelado de Bases de Datos
-
-✅ Gestión de Usuarios y Seguridad
-
-✅ Aplicación de Patrones de Diseño
-
-✅ Diseño de Interfaces Web
-
-✅ Pruebas Automatizadas
-
-✅ DevOps e Integración Continua
-
----
-
-# 🏰 Vista General del Proyecto
-
-El sistema permitirá administrar:
-
-- Estudiantes
-- Profesores
-- Casas
-- Materias
-- Biblioteca
-- TIMO (O.W.L.)
-- ÉXTASIS (N.E.W.T.)
-- Lechuzas
-- Admisiones
-- Quidditch
-- Enfermería
-- Conserjería
-- Eventos
-- Sistema de Puntos
-- Copa de las Casas
-
----
-
-# 📸 Capturas Esperadas
-
-## Landing Page
-
-![Landing](docs/images/landing-page.png)
-
-Portal público para visitantes y futuros estudiantes.
-
----
-
-## Login
-
-![Login](docs/images/login-screen.png)
-
-Acceso para usuarios registrados.
-
----
-
-## Dashboard Principal
-
-![Dashboard](docs/images/dashboard-main.png)
-
-Vista principal inspirada en el Castillo de Hogwarts.
-
----
-
-## Copa de las Casas
-
-![House Cup](docs/images/house-cup-dashboard.png)
-
-Visualización mediante relojes de arena mágicos.
-
----
-
-## Sistema de Lechuzas
-
-![Owl Post](docs/images/owl-post.png)
-
-Mensajería institucional inspirada en Owl Post.
-
----
-
-## Biblioteca
-
-![Library](docs/images/library-module.png)
-
-Catálogo y préstamos de libros mágicos.
-
----
-
-# 🏛 Arquitectura
-
-## Arquitectura General
-
-```text
-┌─────────────────────────────┐
-│        Presentation         │
-│  Django Views + Templates   │
-└─────────────┬───────────────┘
-              │
-┌─────────────▼───────────────┐
-│        Application          │
-│        Use Cases            │
-└─────────────┬───────────────┘
-              │
-┌─────────────▼───────────────┐
-│          Domain             │
-│ Business Rules & Entities   │
-└─────────────┬───────────────┘
-              │
-┌─────────────▼───────────────┐
-│      Infrastructure         │
-│ DB, Email, Storage, APIs    │
-└─────────────────────────────┘
-```
-
----
-
-## Arquitectura Utilizada
-
-- Clean Architecture
-- Domain Driven Design (DDD)
-- Modular Monolith
-- Repository Pattern
-- Service Layer Pattern
-
----
-
-# 🧙‍♂️ Roles del Sistema
-
-## Administración
-
-- Director
-- Subdirector
-
----
-
-## Académicos
-
-- Profesor
-- Jefe de Casa
-
----
-
-## Estudiantes
-
-- Estudiante
-- Prefecto
-- Premio Anual
-
----
-
-## Operativos
-
-- Bibliotecario
-- Conserje
-- Enfermero
-
----
-
-## Deportivos
-
-- Capitán de Quidditch
-- Jugador de Quidditch
-
----
-
-# ⚡ Módulos
-
-## Académicos
-
-- Gestión de Materias
-- Gestión de Clases
-- Gestión de Calificaciones
-- TIMO
-- ÉXTASIS
-
----
-
-## Estudiantiles
-
-- Gestión de Estudiantes
-- Casas
-- Puntos de Casa
-- Sala Común
-
----
-
-## Institucionales
-
-- Admisiones
-- Cartas de Aceptación
-- Eventos
-- Reportes
-
----
-
-## Operativos
-
-- Biblioteca
-- Lechuzas
-- Enfermería
-- Conserjería
-
----
-
-## Deportivos
-
-- Quidditch
-- Copa de Quidditch
-
----
-
-# 🦉 Módulos Destacados
-
-## Owl Post
-
-Sistema interno de comunicación basado en lechuzas.
-
-Permite:
-
-- Envío de mensajes
-- Cartas institucionales
-- Cartas familiares
-- Alertas académicas
-
----
-
-## TIMO
-
-### Títulos Indispensables de Magia Ordinaria
-
-Exámenes presentados por estudiantes de quinto año.
-
-Escala:
-
-| Nota | Descripción |
-|--------|--------|
-| S | Sobresaliente |
-| EE | Excede Expectativas |
-| A | Aceptable |
-| I | Insatisfactorio |
-| D | Desagradable |
-| T | Troll |
-
----
-
-## ÉXTASIS
-
-### Exámenes Terribles de Alta Sabiduría e Invocaciones Secretas
-
-Exámenes avanzados de séptimo año.
-
-Determinan:
-
-- Acceso a profesiones mágicas.
-- Elegibilidad académica.
-- Certificación profesional.
-
----
-
-# 🎨 Experiencia de Usuario
-
-La interfaz estará inspirada en:
-
-- El Gran Comedor
-- La Biblioteca
-- El Ministerio de Magia
-- Las Salas Comunes
-- Los pergaminos académicos
-
----
-
-## Paletas de Color
-
-### Gryffindor
-
-```css
-#740001
-#D3A625
-```
-
-### Ravenclaw
-
-```css
-#0E1A40
-#946B2D
-```
-
-### Hufflepuff
-
-```css
-#FFDB00
-#000000
-```
-
-### Slytherin
-
-```css
-#1A472A
-#AAAAAA
-```
-
----
-
-# 🗂 Estructura del Proyecto
-
-```text
-hogwarts/
-│
-├── core/
-├── accounts/
-├── students/
-├── professors/
-├── houses/
-├── academics/
-├── owls/
-├── newts/
-├── library/
-├── owl_post/
-├── admissions/
-├── discipline/
-├── concierge/
-├── hospital_wing/
-├── quidditch/
-├── events/
-├── awards/
-├── reports/
-├── dashboard/
-└── notifications/
-```
-
----
-
-# 🚀 Instalación
-
-## Clonar el repositorio
+## Instalación
 
 ```bash
-git clone https://github.com/usuario/hogwarts-hims.git
-
-cd hogwarts-hims
-```
-
----
-
-## Crear entorno virtual
-
-```bash
+git clone <url-del-repositorio>
+cd Howarts
 python -m venv .venv
 ```
 
-Linux/Mac:
+Activar el entorno virtual:
 
 ```bash
+# Linux / macOS
 source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 ```
 
-Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
----
-
-## Instalar dependencias
+Instalar dependencias:
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Ejecutar migraciones
+Inicializar la base de datos y ejecutar el servidor:
 
 ```bash
+cd Howarts_app
 python manage.py migrate
-```
-
----
-
-## Crear superusuario
-
-```bash
-python manage.py createsuperuser
-```
-
----
-
-## Ejecutar servidor
-
-```bash
 python manage.py runserver
 ```
 
----
+Abrir en el navegador: `http://127.0.0.1:8000/`
 
-# 🧪 Pruebas
+## Usuarios de ejemplo
 
-Ejecutar pruebas:
-
-```bash
-pytest
-```
-
-Cobertura:
-
-```bash
-pytest --cov
-```
-
----
-
-# 📚 Documentación
-
-La documentación del proyecto se encuentra en:
+Las migraciones crean automáticamente los usuarios, grupos y estudiantes asociados a sus casas. Todas las cuentas usan inicialmente la contraseña:
 
 ```text
-docs/
-├── architecture/
-├── domain/
-├── functional/
-├── ux/
-├── ui/
-├── api/
-└── diagrams/
+12345678
 ```
 
----
+Las cuentas disponibles están documentadas en [Context/usuarios.md](Context/usuarios.md).
 
-# 🎓 Uso Académico
+## Rutas principales
 
-Este proyecto ha sido diseñado como laboratorio práctico para el curso:
+| Ruta | Descripción |
+|---|---|
+| `/` | Landing pública |
+| `/login/` | Inicio de sesión |
+| `/dashboard/` | Dashboard AdminLTE según el rol |
+| `/casas/gryffindor/` | Página de Gryffindor |
+| `/casas/hufflepuff/` | Página de Hufflepuff |
+| `/casas/ravenclaw/` | Página de Ravenclaw |
+| `/casas/slytherin/` | Página de Slytherin |
+| `/admin/` | Administración Django |
 
-## Técnicas Avanzadas de Programación
+## Estructura relevante
 
-Universidad de San Buenaventura
+```text
+Howarts/
+├── Context/                  # Especificaciones y usuarios de ejemplo
+├── Howarts_app/
+│   ├── Howarts_app/
+│   │   ├── controllers/      # Controladores HTTP
+│   │   ├── models/           # Modelos del dominio
+│   │   ├── migrations/       # Migraciones y datos iniciales
+│   │   ├── views.py
+│   │   └── urls.py
+│   ├── templates/            # Landing, login, layout y casas
+│   └── static/               # CSS, JavaScript e imágenes
+├── requirements.txt
+└── README.md
+```
 
-Temas abordados:
+## Migraciones
 
-- Arquitectura de Software
-- Diseño de Dominio
-- Desarrollo Web
-- Seguridad
-- UX/UI
-- Patrones
-- Testing
-- DevOps
+Las migraciones actuales crean:
 
----
+- Usuarios y roles institucionales.
+- Usuarios de ejemplo por casa.
+- Perfil de estudiante con casa asociada.
 
-# 🤝 Contribución
+Después de modificar modelos:
 
-Flujo de trabajones académicos.
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
 
-Todo el contenido relacionado con el universo Harry Potter pertenece a sus respectivos propietarios intelectuales.
+## Nota académica
 
-Este proyecto es exclusivamente educativo y no tiene fines comerciales.
-
----
-
-<div align="center">
-
-⚡ "Hogwarts will always be there to welcome you home."
-
-Desarrollado para el curso de Técnicas Avanzadas de Programación - USB
-
-</div>
+Este proyecto es una implementación educativa para uso en clase. Las credenciales incluidas son únicamente de demostración y deben cambiarse antes de cualquier despliegue público.
