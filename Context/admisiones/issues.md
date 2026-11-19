@@ -52,7 +52,7 @@ escribir código.
 
 - [x] Redactar `README.md`, `epicas.md`, `historias.md`, `especificacion.md`, `issues.md` y `tablero.md`.
 - [x] Enlazar la carpeta desde `Context/modulos.md` §11.
-- [ ] Revisión de `kynalil` y `Jhonwawe` como responsables del módulo.
+- [ ] Revisión de `cccpxd` (principal), `Orteqk` y `Jhonwawe` (colaboradores).
 - [ ] Cerrar `P-11-01` … `P-11-06` de `especificacion.md` §13.
 - [ ] Validar la lectura de los cuatro estados del documento (`P-11-02`).
 - [ ] Abrir el PR a `devops` con el checklist de `Context/modulos.md`.

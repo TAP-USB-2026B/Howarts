@@ -5,7 +5,7 @@ Documentación de producto del módulo **Admisiones** del Sistema Integral de Ge
 
 - **Rama:** `feature/admisiones` → `devops`
 - **Épica:** [`EP-11`](epicas.md)
-- **Responsables sugeridos:** `kynalil`, `Jhonwawe` (ver `Context/modulos.md` §11)
+- **Responsable principal:** `cccpxd` · **Colaboradores:** `Orteqk` (líder) y `Jhonwawe`
 - **Estado:** especificación propuesta, implementación **no iniciada**
 
 ## Índice

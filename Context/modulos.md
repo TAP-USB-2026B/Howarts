@@ -173,6 +173,7 @@ Los módulos nuevos deben reutilizar esta base y declarar los permisos adicional
 
 - **Rama:** `feature/admisiones`
 - **Responsables sugeridos:** `kynalil`, `Jhonwawe`
+- **Asignación vigente:** `cccpxd` (principal), `Orteqk` y `Jhonwawe` (colaboradores).
 - **Dependencia:** portal público y estudiantes.
 - **Incluye:** solicitudes de ingreso, datos del aspirante, documentación, revisión, aprobación, asignación de año y casa.
 - **Criterios de cierre:** flujo de solicitud a matrícula con estados, validaciones y acceso diferenciado para aspirante y personal administrativo.

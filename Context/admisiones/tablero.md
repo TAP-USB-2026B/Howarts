@@ -4,7 +4,7 @@ Estado del módulo. Se actualiza en cada PR: mover la fila y anotar la fecha. El
 está en [`issues.md`](issues.md).
 
 **Última actualización:** 2026-11-18
-**Responsables:** `kynalil`, `Jhonwawe` (según `Context/modulos.md` §11)
+**Responsables:** `cccpxd` (principal), `Orteqk` y `Jhonwawe` (colaboradores)
 
 ## Columnas
 

@@ -532,9 +532,9 @@ Reglas: el evento se emite una vez por decisión; el reintento es idempotente po
 
 | ID | Pregunta | Propuesta vigente | Responsable |
 |---|---|---|---|
-| P-11-01 | ¿Los cupos por año bloquean la aprobación? | No en esta versión: son informativos y la lista de espera es manual | `kynalil` |
+| P-11-01 | ¿Los cupos por año bloquean la aprobación? | No en esta versión: son informativos y la lista de espera es manual | `cccpxd` |
 | P-11-02 | ¿"Enviada"/"Aceptada" del documento significan carta enviada y familia aceptó? | Sí, como en §6 | `Jhonwawe` |
-| P-11-03 | ¿Los cuatro documentos de `RN-11-07` son los definitivos? | Sí; ampliar solo con nueva regla | `kynalil` |
+| P-11-03 | ¿Los cuatro documentos de `RN-11-07` son los definitivos? | Sí; ampliar solo con nueva regla | `cccpxd` |
 | P-11-04 | ¿Puede reaplicar un aspirante rechazado? | Sí, al año siguiente con una solicitud nueva | `Jhonwawe` |
-| P-11-05 | ¿Cómo recibe la familia la contraseña temporal? | Se muestra una vez al personal al matricular y se envía por lechuzas | `kynalil` |
+| P-11-05 | ¿Cómo recibe la familia la contraseña temporal? | Se muestra una vez al personal al matricular y se envía por lechuzas | `Orteqk` |
 | P-11-06 | ¿Cuánto se conservan las solicitudes no matriculadas? | 3 años, luego se archivan sin borrar | `Jhonwawe` |
