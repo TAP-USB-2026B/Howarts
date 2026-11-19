@@ -103,7 +103,7 @@ Los pesos teórico/práctico pueden variar por materia y deben configurarse en l
 
 ### 3.3.1 Resultado publicado
 
-Una inscripción y su resultado continúan apareciendo en el listado de **Inscripciones registradas** después de ser publicados. La publicación cambia la acción disponible de `Evaluar` a `Ver`.
+Una vez finalizadas la evaluación y la revisión, y publicado oficialmente el resultado, la inscripción permanece en el listado de **Inscripciones registradas**. En esa fila, la acción cambia de `Evaluar` a `Ver`; esta opción solo está disponible para resultados publicados.
 
 Al seleccionar `Ver`, el Director, Subdirector, profesor autorizado y estudiante pueden consultar únicamente según su rol:
 
