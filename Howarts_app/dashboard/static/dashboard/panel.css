@@ -1,0 +1,20 @@
+/* Estilos propios del Módulo 12 (base funcional; el frontend puede reemplazarlos). */
+
+/* Tarjeta sin datos: se ve apagada para que no parezca una cifra real. */
+.dash-sin-datos { filter: grayscale(.85); opacity: .75; }
+.dash-sin-datos-texto { font-size: 1.4rem; }
+
+/* Casa del usuario resaltada en listas (Copa, estudiantes por casa). */
+.dash-resaltado { color: var(--hogwarts-gold); font-weight: 700; }
+
+/* Enlaces de módulos legibles (antes salían subrayados y casi invisibles). */
+.dash-modulo { text-decoration: none; color: inherit; }
+.dash-modulo:hover { text-decoration: none; }
+[data-bs-theme="dark"] .dash-modulo { color: #f3eee4; border-color: rgba(255, 255, 255, .18); }
+
+/* Gráficas con altura estable. */
+.dash-grafica { position: relative; min-height: 280px; }
+.dash-grafica canvas { max-height: 300px; }
+
+/* Encabezado de tarjetas oscuras: título y subtítulo separados. */
+.house-card .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
